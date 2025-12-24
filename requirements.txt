@@ -1,0 +1,9 @@
+gymnasium[atari,accept-rom-license]
+stable-baselines3[extra]
+matplotlib
+numpy
+ale-py
+gym
+tensorboard
+pandas
+IPython

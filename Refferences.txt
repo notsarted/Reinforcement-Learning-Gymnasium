@@ -1,0 +1,46 @@
+• Mnih et al., “Playing Atari with Deep Reinforcement Learning” (2013)
+    Introduziu Deep Q-Networks (DQN) e definiu o pipeline padrão de preprocessamento para Atari.
+    Preprocessamento recomendado por Mnih et al.
+        Grayscale – reduz dimensionalidade sem perder informação relevante.
+
+        Resize para 84×84 – fornece entrada compacta e padrão para CNNs.
+        
+        Frame stacking (4 frames) – necessário para observar movimento e velocidade.
+        
+        Action repeat (4) – estabiliza controlo e reduz custo computacional. Usado através do próprio Atari ALE.
+        
+        Reward clipping – evita explosões de gradientes em DQN.
+        ❌ Não usamos. PPO não precisa de clipping artificial porque já é mais estável por construção.
+
+• Schulman et al. – Proximal Policy Optimization (OpenAI)
+
+    O paper original descreve PPO e recomenda:
+        learning rate ≈ 2.5e-4
+        batch_size ≈ 64–256
+        clip_range = 0.1 ou 0.2
+    Mas não especifica Atari profundamente.
+
+• OpenAI Baselines (Atari PPO implementation)
+
+    Esta é a “referência ouro” usada pela comunidade RL durante anos.
+    Eles testaram PPO em Atari e estabilizaram nos valores:
+
+    Hyperparam	Valor típico
+    lr	2.5e-4
+    n_steps	128
+    batch_size	256
+    n_epochs	4
+    clip_range	0.1
+    gamma	0.99
+    gae_lambda	0.95
+    ent_coef	0.01
+    vf_coef	0.5
+    max_grad_norm	0.5
+
+• OpenAI usou 50 milhões de frames.
+
+• https://apxml.com/courses/intro-to-reinforcement-learning
+
+• Volodymyr Mnih, Koray Kavukcuoglu,... Human-level control through deep reinforcement learning
+
+• Neil De La Fuente, Daniel A. Vidal Guerra. A Comparative Study of Deep Reinforcement Learning Models: DQN vs PPO vs A2C
